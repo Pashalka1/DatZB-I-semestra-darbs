@@ -1,6 +1,8 @@
 import numpy as np
 from PIL import Image, ImageDraw
+from detector import ImgDetector
 
+detector = ImgDetector
 
 class Foto():
     def __init__(self, number):
@@ -21,15 +23,11 @@ class Foto():
         
     def process(self, nx, ny):
         crop, [x1, y1] = self.prepare(nx, ny)
-        1=1
-        #zhenia funkcija
-
-
-        box = []
-        self.confidence = 0
-        box = box + np.tile([x1, y1], (len(box), 2))
-        np.vstack(self.boxes, box)
-    #def 
+        result = detector.detect_objects(crop)
+        box = result[0].boxes.xyxy
+        self.confidence = result[0].boxes.conf
+        boxGlobal = box + np.tile([x1, y1], (len(box), 2))
+        np.vstack(self.boxes, boxGlobal)
 
 img1 = Foto(190)
 print(img1.path)
