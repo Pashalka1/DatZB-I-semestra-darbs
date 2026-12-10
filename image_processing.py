@@ -19,9 +19,13 @@ class Foto():
             crop.save("crop.JPG")
             return crop
         
-    def process():
+    def process(self):
         1=1
         #zhenia funkcija
+
+
+        self.box = []
+        self.confidence = 0
 
 img1 = Foto(190)
 print(img1.path)
